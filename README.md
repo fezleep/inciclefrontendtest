@@ -1,63 +1,118 @@
 # Workflow Frontend
 
-## Como rodar
+## Visão Geral / Overview
 
-```bash
+Este projeto implementa a interface de um sistema de workflow de aprovações utilizando arquitetura de microfrontend com Module Federation.
+
+The project implements a workflow approvals frontend using a microfrontend architecture based on Module Federation.
+
+O foco da implementação foi atender aos requisitos do desafio, priorizando comportamento (estado, concorrência e performance).
+
+The implementation focuses on behavior (state consistency, concurrency, and performance) rather than visual design.
+
+---
+
+## Como rodar / Running the project
+
+### Remote (microfrontend)
+
 cd remote-workflow
 npm install
 npm run dev
+
+### Shell (host)
 
 cd ../shell
 npm install
 npm run dev
 
-Abrir:
+Abrir no navegador / Open in browser:
 http://localhost:5173
 
-Stack
-React + TypeScript
-Vite
-Module Federation
-react-hook-form
-react-window
-Vitest + Testing Library
-Estrutura
-shell → aplicação host
-remote-workflow → microfrontend
-Funcionalidades
-Inbox de aprovações
-Atualização otimista
-Tratamento de conflito (409)
-Multi-tab (BroadcastChannel)
-Virtualização (10k itens)
-Detalhe de instância
-Criação com formulário dinâmico
-Delegações com detecção de ciclo
-Mock
+---
 
-A aplicação utiliza mock local para funcionar sem backend.
+## Tecnologias / Tech Stack
 
-Performance
-Virtualização com react-window
-Remote carregado de forma lazy (Module Federation)
-Testes
+- React + TypeScript
+- Vite
+- Module Federation
+- react-hook-form
+- react-window
+- Vitest + Testing Library
 
-Executar no remote:
+---
+
+## Arquitetura / Architecture
+
+- shell → aplicação host responsável por carregar o remote
+- remote-workflow → microfrontend com as funcionalidades de workflow
+
+---
+
+## Funcionalidades / Features
+
+- Inbox de aprovações / Approval inbox
+- Atualização otimista / Optimistic updates
+- Tratamento de conflito (409) / Conflict handling (409)
+- Sincronização entre abas / Multi-tab sync (BroadcastChannel)
+- Virtualização de lista (10k itens) / List virtualization
+- Detalhe de instância / Instance detail view
+- Criação com formulário dinâmico / Dynamic form
+- Delegações com detecção de ciclo / Delegation cycle detection
+
+---
+
+## Mock
+
+A aplicação utiliza mock local para simular o backend.
+
+The application uses a local mock API to simulate backend behavior.
+
+---
+
+## Performance
+
+- Virtualização com react-window
+- Remote carregado de forma lazy (Module Federation)
+
+- Virtualization with react-window
+- Lazy-loaded remote via Module Federation
+
+---
+
+## Testes / Testing
+
+Executar testes no remote:
 
 cd remote-workflow
 npm run test
 
 Inclui:
+- Teste de lógica (SLA)
+- Teste de componente (Inbox)
 
-Teste de lógica (SLA)
-Teste de componente (Inbox)
-Observação
+Includes:
+- Unit test (SLA)
+- Component test (Inbox)
 
-A implementação prioriza comportamento (estado, concorrência e performance)
-em vez de design visual, conforme o foco do desafio.
+---
 
-Melhorias futuras
-Melhorar UI
-Aumentar cobertura de testes
-Usar React Query
-Melhorar mock com MSW
+## Observação / Notes
+
+A implementação prioriza comportamento e consistência de estado ao invés de design visual.
+
+The implementation prioritizes correctness and state consistency over UI design.
+
+---
+
+## Melhorias futuras / Future Improvements
+
+- Melhorar interface
+- Aumentar cobertura de testes
+- Adicionar cache de dados (React Query)
+- Melhorar mock com MSW
+
+- Improve UI
+- Increase test coverage
+- Add data caching (React Query)
+- Improve mock strategy (MSW)
